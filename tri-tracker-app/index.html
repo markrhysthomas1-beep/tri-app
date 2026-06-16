@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triathlon Tracker · Race 5 Sep</title>
+<meta name="description" content="11-week Olympic triathlon training plan with tickable sessions.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#17191C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tri Tracker">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17191C; --paper:#FBFAF7; --card:#FFFFFF; --line:#E7E3DA; --muted:#6B7280;
+    --swim:#0F7C93; --bike:#E07B1A; --run:#2E8B57; --strength:#6B5B95; --brick:#17191C; --rest:#9AA0A6;
+    --done:#2E8B57;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 80px;}
+
+  header.mast{background:var(--ink);color:var(--paper);margin:0 -20px;padding:40px 20px 30px;}
+  .mast-inner{max-width:880px;margin:0 auto;}
+  .eyebrow{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.22em;font-weight:600;font-size:13px;color:var(--bike);}
+  h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;line-height:.95;margin:.15em 0 .3em;font-size:clamp(34px,7vw,60px);}
+  .mast p{color:#C9CBD0;margin:0;font-size:16px;max-width:60ch;}
+  .mast .race{margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#8A8E96;}
+  .mast .race b{color:var(--bike);}
+
+  section{margin-top:42px;}
+  .sec-label{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.18em;font-weight:600;font-size:13px;color:var(--bike);margin-bottom:6px;}
+  h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(24px,4vw,32px);line-height:1;margin:0 0 14px;}
+  p.intro{color:var(--muted);font-size:15px;margin:0 0 16px;}
+
+  .ov{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .ov th,.ov td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle;}
+  .ov thead th{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:var(--muted);font-weight:600;background:#F3F0E8;}
+  .ov tbody tr:last-child td{border-bottom:none;}
+  .ov .wkn{font-family:'JetBrains Mono',monospace;font-weight:700;white-space:nowrap;}
+  .ov .hrs{font-family:'JetBrains Mono',monospace;white-space:nowrap;color:var(--muted);}
+  .ov .ph{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em;font-weight:600;font-size:13px;}
+  .ov .fc{font-size:13px;color:var(--muted);}
+  .row-hol td{background:#F7F4EC;font-style:italic;}
+  .row-deload td{background:#FAF8F1;}
+  .row-race td{background:#FBEEDD;}
+  .chip-ph{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle;}
+  .ph-found{color:var(--swim);} .ph-build{color:var(--bike);} .ph-peak{color:#B5481B;}
+  .ph-deload{color:var(--rest);} .ph-sharp{color:var(--run);} .ph-taper{color:var(--strength);} .ph-race{color:#B5481B;}
+
+  .weekbar{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch;}
+  .wkbtn{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:9px 12px;cursor:pointer;position:relative;min-width:46px;text-align:center;transition:all .12s;}
+  .wkbtn small{display:block;font-family:'Inter';font-weight:500;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+  .wkbtn:hover{border-color:var(--bike);}
+  .wkbtn.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .wkbtn.active small{color:#A9ADB4;}
+  .wkbtn.complete::after{content:"✓";position:absolute;top:-5px;right:-5px;background:var(--done);color:#fff;font-size:10px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Inter';}
+
+  .wkhead{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px;}
+  .wkhead .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;}
+  .wkhead .ttl{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:22px;}
+  .wkhead .dt{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);}
+  .wkhead .fc{font-size:14px;color:var(--ink);margin-top:6px;}
+  .wkhead .typical{display:inline-block;font-size:11px;font-weight:600;color:var(--bike);background:#FBEEDD;border-radius:5px;padding:2px 8px;margin-left:8px;vertical-align:middle;text-transform:uppercase;letter-spacing:.06em;}
+  .metrics{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap;}
+  .metric{font-family:'JetBrains Mono',monospace;}
+  .metric .mv{font-weight:700;font-size:20px;}
+  .metric .mk{font-family:'Inter';font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+  .pbar{height:7px;background:var(--line);border-radius:99px;margin-top:12px;overflow:hidden;}
+  .pbar > div{height:100%;background:var(--done);width:0;transition:width .3s;}
+
+  .day{background:var(--card);border:1px solid var(--line);border-radius:11px;margin-top:10px;overflow:hidden;}
+  .day-h{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#F6F3EC;border-bottom:1px solid var(--line);}
+  .day-h .dn{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:15px;}
+  .day-h .dsub{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);}
+  .sess{display:flex;align-items:flex-start;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .1s;}
+  .sess:last-child{border-bottom:none;}
+  .sess:hover{background:#FAF8F2;}
+  .sess input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:20px;height:20px;border:2px solid var(--line);border-radius:6px;margin-top:2px;cursor:pointer;position:relative;background:#fff;transition:all .12s;}
+  .sess input:checked{background:var(--done);border-color:var(--done);}
+  .sess input:checked::after{content:"✓";position:absolute;inset:0;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-family:'Inter';font-weight:700;}
+  .sess input:focus-visible{outline:2px solid var(--bike);outline-offset:2px;}
+  .sbody{flex:1;min-width:0;}
+  .sline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .chip{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.07em;font-weight:600;font-size:11px;color:#fff;padding:2px 7px;border-radius:5px;}
+  .c-swim{background:var(--swim);} .c-bike{background:var(--bike);} .c-run{background:var(--run);}
+  .c-str{background:var(--strength);} .c-brick{background:var(--brick);} .c-rest{background:var(--rest);}
+  .sname{font-weight:600;font-size:14.5px;}
+  .stime{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:var(--ink);margin-left:auto;white-space:nowrap;}
+  .snote{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .opt-tag{font-size:10px;font-weight:600;color:var(--rest);border:1px solid var(--line);border-radius:4px;padding:1px 5px;text-transform:uppercase;letter-spacing:.05em;}
+  .sess.checked .sname,.sess.checked .snote{text-decoration:line-through;color:var(--rest);}
+  .sess.checked .stime{color:var(--rest);}
+
+  .toolbar{display:flex;justify-content:flex-end;margin-top:12px;}
+  .reset{font-family:'Inter';font-size:13px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:7px;padding:6px 12px;cursor:pointer;}
+  .reset:hover{border-color:var(--bike);color:var(--ink);}
+
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;font-size:12.5px;color:var(--muted);}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .ldot{width:11px;height:11px;border-radius:3px;display:inline-block;}
+
+  .savednote{font-size:12.5px;color:var(--muted);font-style:italic;margin-top:14px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--bike);border-radius:0 8px 8px 0;padding:11px 14px;}
+
+  footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-size:13px;color:var(--muted);}
+
+  @media (max-width:560px){
+    .stime{margin-left:0;width:100%;order:5;}
+    .metrics{gap:14px;}
+  }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-inner">
+    <div class="eyebrow">Olympic Build · 11 Weeks · Tickable</div>
+    <h1>Training Tracker</h1>
+    <p>Eleven weeks to race day, with your holiday built in as a rest block and the taper landing right on race morning. Pick a week, work the days, tick each session as you finish it.</p>
+    <div class="race">Start <b>Mon 15 Jun</b> &nbsp;·&nbsp; Holiday <b>19–28 Jun</b> &nbsp;·&nbsp; Race day <b>Sat 5 Sep</b></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <div class="sec-label">The Shape</div>
+    <h2>11-week map</h2>
+    <p class="intro">Deloads fall at weeks 5 and 8, your peak is week 7, week 9 has a full race simulation, then a two-week taper into race day. Weekly time is summed from the sessions below.</p>
+    <table class="ov" id="overview"><thead>
+      <tr><th>Wk</th><th>Dates</th><th>Phase</th><th>Focus</th><th>Time</th></tr>
+    </thead><tbody></tbody></table>
+  </section>
+
+  <section>
+    <div class="sec-label">Your Week</div>
+    <h2>Tick off as you go</h2>
+    <p class="intro">Week 6 opens first as your reference "typical build week." Switch weeks with the buttons. Each box you tick is saved in your browser.</p>
+    <div class="weekbar" id="weekbar"></div>
+    <div class="wkhead" id="wkhead"></div>
+    <div id="days"></div>
+    <div class="toolbar"><button class="reset" id="resetWk">Reset this week</button></div>
+
+    <div class="legend">
+      <span><i class="ldot c-swim"></i>Swim</span>
+      <span><i class="ldot c-bike"></i>Bike</span>
+      <span><i class="ldot c-run"></i>Run</span>
+      <span><i class="ldot c-str"></i>Strength</span>
+      <span><i class="ldot c-brick"></i>Brick</span>
+      <span><i class="ldot c-rest"></i>Rest</span>
+    </div>
+
+    <div class="savednote">Your ticks save automatically in this browser when you open the file on your own machine. Open it the same way each time (same browser) and your progress will be waiting. If saving isn't available it still works for the session.</div>
+  </section>
+
+  <footer>
+    <p><strong>Targets:</strong> swim ~25:30, bike ~1:33 (hilly), flat run ~54:00 — a finish just under 3 hours. The bike is the lever; the deload weeks are not optional. Adjust any session down if it feels like too much; consistency over eleven weeks beats any single big day.</p>
+  </footer>
+</div>
+
+<script>
+const S=(t,m,note)=>({d:"swim",t,m,note});
+const B=(t,m,note)=>({d:"bike",t,m,note});
+const R=(t,m,note)=>({d:"run",t,m,note});
+const X=(t,m,note)=>({d:"str",t,m,note});
+const K=(t,m,note)=>({d:"brick",t,m,note});
+const Z=(t,note)=>({d:"rest",t,m:0,note});
+const opt=(s)=>({...s,opt:true});
+
+const plan=[
+ {n:1,dates:"Mon 15 – Thu 18 Jun",phase:"Foundation",cls:"found",focus:"Settle in, groove technique, all easy. Then enjoy the holiday.",typical:false,
+  days:[
+   {day:"Mon",s:[S("Swim · technique",40,"1500m, drills + easy 6×100"),X("Strength · intro",30,"Light full body, learn the moves")]},
+   {day:"Tue",s:[B("Bike · easy-steady",55,"Settle in, find 85–95 rpm")]},
+   {day:"Wed",s:[R("Run · easy",30,"Conversational 5k")]},
+   {day:"Thu",s:[S("Swim · easy",35,"1300m, then off on holiday")]},
+ ]},
+ {n:"Hol",dates:"Fri 19 – Sun 28 Jun",phase:"Holiday",cls:"deload",focus:"Genuine rest. Anything below is optional — zero obligation. Come back fresh.",typical:false,holiday:true,
+  days:[
+   {day:"Any",s:[opt(R("Optional · easy jog",30,"Only if you fancy it")),opt(S("Optional · sea or pool swim",30,"Play, don't train")),opt(B("Optional · easy spin or long walk",45,"Keep it light"))]},
+ ]},
+ {n:2,dates:"Mon 29 Jun – Sun 5 Jul",phase:"Foundation",cls:"found",focus:"Re-establish the routine. Three rides, aerobic base.",typical:false,
+  days:[
+   {day:"Mon",s:[S("Swim · technique + endurance",45,"1600m"),X("Strength",35,"Full body")]},
+   {day:"Tue",s:[B("Bike · endurance",60,"Z2 + cadence drills")]},
+   {day:"Wed",s:[B("Bike · long aerobic",90,"~38km steady, mid-week long ride")]},
+   {day:"Thu",s:[S("Swim · CSS intro",40,"1500m"),R("Run · easy",30,"5k easy")]},
+   {day:"Fri",s:[R("Run · steady + strides",40,"+ 4 strides"),X("Strength",35,"Full body")]},
+   {day:"Sat",s:[R("Run · long easy",55,"~9km"),opt(S("Swim · easy",30,"Optional"))]},
+   {day:"Sun",s:[B("Bike · easy spin",55,"~22km, or rest if tired")]},
+ ]},
+ {n:3,dates:"Mon 6 – Sun 12 Jul",phase:"Build 1",cls:"build",focus:"Introduce sweet spot on the bike and run tempo.",typical:false,
+  days:[
+   {day:"Mon",s:[S("Swim · CSS",45,"1700m, drills + threshold 100s"),X("Strength",35,"")]},
+   {day:"Tue",s:[B("Bike · sweet spot",70,"3×12min, 5min easy between")]},
+   {day:"Wed",s:[B("Bike · long aerobic",105,"~45km steady")]},
+   {day:"Thu",s:[S("Swim · CSS",40,"1600m"),R("Run · easy",35,"6k easy")]},
+   {day:"Fri",s:[R("Run · tempo",50,"2×10min comfortably hard"),X("Strength",35,"")]},
+   {day:"Sat",s:[R("Run · long easy",60,"~10km"),opt(S("Swim · easy",30,"Optional"))]},
+   {day:"Sun",s:[K("Brick · ride + run",60,"45min ride + 15min run off bike")]},
+ ]},
+ {n:4,dates:"Mon 13 – Sun 19 Jul",phase:"Build 1",cls:"build",focus:"Progress volume and intensity. Longer rides, first hills.",typical:false,
+  days:[
+   {day:"Mon",s:[S("Swim · endurance",50,"1900m"),X("Strength",40,"")]},
+   {day:"Tue",s:[B("Bike · sweet spot",75,"2×20min")]},
+   {day:"Wed",s:[B("Bike · long, some hills",120,"~52km, rolling terrain")]},
+   {day:"Thu",s:[S("Swim · CSS",45,"1700m"),R("Run · easy",35,"6k")]},
+   {day:"Fri",s:[R("Run · tempo",55,"3×10min"),X("Strength",35,"")]},
+   {day:"Sat",s:[R("Run · long easy",70,"~12km"),opt(S("Swim · easy",30,"Optional"))]},
+   {day:"Sun",s:[K("Brick · ride + run",75,"55min ride + 20min run, race effort")]},
+ ]},
+ {n:5,dates:"Mon 20 – Sun 26 Jul",phase:"Deload",cls:"deload",focus:"Recovery week. Absorb the work — short and easy.",typical:false,deload:true,
+  days:[
+   {day:"Mon",s:[S("Swim · easy",40,"1400m"),X("Strength · light",30,"")]},
+   {day:"Tue",s:[B("Bike · short quality",55,"2×8min sweet spot")]},
+   {day:"Wed",s:[B("Bike · easy-moderate",75,"~32km")]},
+   {day:"Thu",s:[S("Swim · easy",35,"1300m"),R("Run · easy",30,"5k")]},
+   {day:"Fri",s:[R("Run · easy + strides",40,"+ 4 strides")]},
+   {day:"Sat",s:[R("Run · easy",50,"~8km")]},
+   {day:"Sun",s:[Z("Rest · full day off","Recover. Sleep well.")]},
+ ]},
+ {n:6,dates:"Mon 27 Jul – Sun 2 Aug",phase:"Build 2",cls:"build",focus:"Hill repeats begin, open water starts, threshold work. Your reference week.",typical:true,
+  days:[
+   {day:"Mon",s:[S("Swim · CSS",50,"1900m"),X("Strength",40,"Lower + core")]},
+   {day:"Tue",s:[B("Bike · hill repeats",75,"5×4min climbs, seated, controlled")]},
+   {day:"Wed",s:[B("Bike · long, hilly",120,"~55km, course-style terrain")]},
+   {day:"Thu",s:[S("Swim · CSS",45,"1800m"),R("Run · tempo",40,"2×10min")]},
+   {day:"Fri",s:[R("Run · intervals",50,"6×800m, 90s jog"),X("Strength",35,"Lower + core")]},
+   {day:"Sat",s:[R("Run · long",70,"~12km"),S("Swim · open water",35,"First sea swim, sighting")]},
+   {day:"Sun",s:[K("Brick · race effort",90,"60min ride + 20min run")]},
+ ]},
+ {n:7,dates:"Mon 3 – Sun 9 Aug",phase:"Peak",cls:"peak",focus:"Peak week — biggest load of the block. Race-specific.",typical:false,peak:true,
+  days:[
+   {day:"Mon",s:[S("Swim · endurance",55,"2000m"),X("Strength",40,"")]},
+   {day:"Tue",s:[B("Bike · threshold + VO2",85,"2×15min threshold + 4×3min hard")]},
+   {day:"Wed",s:[B("Bike · long, hilly",135,"~65km, biggest ride")]},
+   {day:"Thu",s:[S("Swim · CSS",50,"1900m"),R("Run · easy",40,"7k")]},
+   {day:"Fri",s:[R("Run · hill + tempo",60,"hilly tempo, then easy"),X("Strength",30,"Lighter")]},
+   {day:"Sat",s:[R("Run · long",80,"~14km"),S("Swim · open water",40,"Full 1500m")]},
+   {day:"Sun",s:[K("Brick · big",100,"65min ride + 25min run, race effort")]},
+ ]},
+ {n:8,dates:"Mon 10 – Sun 16 Aug",phase:"Deload",cls:"deload",focus:"Deload after the peak. Recover properly — you've earned it.",typical:false,deload:true,
+  days:[
+   {day:"Mon",s:[S("Swim · easy",40,"1500m"),X("Strength · light",30,"")]},
+   {day:"Tue",s:[B("Bike · short threshold",60,"2×10min")]},
+   {day:"Wed",s:[B("Bike · easy-moderate",80,"~35km")]},
+   {day:"Thu",s:[S("Swim · easy",35,"1300m"),R("Run · easy",30,"5k")]},
+   {day:"Fri",s:[R("Run · easy + strides",40,"")]},
+   {day:"Sat",s:[R("Run · easy",55,"~9km"),opt(S("Swim · open water easy",30,"Optional"))]},
+   {day:"Sun",s:[Z("Rest · full day off","Sleep, stretch, relax.")]},
+ ]},
+ {n:9,dates:"Mon 17 – Sun 23 Aug",phase:"Sharpen",cls:"sharp",focus:"Sharpen and simulate. Full dress-rehearsal on Saturday.",typical:false,
+  days:[
+   {day:"Mon",s:[S("Swim · sharp",45,"1700m, fast 100s"),X("Strength · light",30,"")]},
+   {day:"Tue",s:[B("Bike · race-pace",70,"3×8min at goal effort")]},
+   {day:"Wed",s:[B("Bike · moderate hilly",90,"~45km")]},
+   {day:"Thu",s:[S("Swim · open water",40,"1500m race rehearsal"),R("Run · easy + strides",30,"5k")]},
+   {day:"Fri",s:[Z("Rest · or light mobility","Fresh legs for tomorrow")]},
+   {day:"Sat",s:[K("RACE SIMULATION",150,"1500m OW swim → 40km ride → 5km run, race effort + transitions + fuelling")]},
+   {day:"Sun",s:[R("Run · recovery jog",40,"Very easy")]},
+ ]},
+ {n:10,dates:"Mon 24 – Sun 30 Aug",phase:"Taper",cls:"taper",focus:"Taper. Volume drops, sharpness stays. Don't add — trust the work.",typical:false,
+  days:[
+   {day:"Mon",s:[S("Swim · short sharp",40,"1500m, few fast 50s"),X("Strength · light",25,"Last one, very light")]},
+   {day:"Tue",s:[B("Bike · race-pace touches",55,"3×5min at goal, rest easy")]},
+   {day:"Wed",s:[B("Bike · easy",60,"~28km relaxed")]},
+   {day:"Thu",s:[S("Swim · easy",30,"1200m"),R("Run · easy + strides",30,"+ 4 strides")]},
+   {day:"Fri",s:[Z("Rest","Full day off")]},
+   {day:"Sat",s:[R("Run · easy + strides",40,"6k + 3 strides"),opt(S("Swim · open water",25,"Short, optional"))]},
+   {day:"Sun",s:[B("Bike · easy spin",45,"Legs open, relaxed")]},
+ ]},
+ {n:11,dates:"Mon 31 Aug – Sat 5 Sep",phase:"Race week",cls:"race",focus:"Race week. Easy openers, sharp and rested. Saturday you race.",typical:false,race:true,
+  days:[
+   {day:"Mon",s:[S("Swim · easy",30,"1200m relaxed")]},
+   {day:"Tue",s:[B("Bike · openers",40,"3×2min at race-pace, rest easy")]},
+   {day:"Wed",s:[R("Run · easy + strides",30,"4k + 3 strides")]},
+   {day:"Thu",s:[S("Swim · sighting",20,"Short, practise sighting"),B("Bike · short openers",20,"10min spin + 3×30s")]},
+   {day:"Fri",s:[Z("Rest · prep day","Rest. Lay out kit & transitions. Bag packed.")]},
+   {day:"Sat",s:[K("🏁 RACE DAY",0,"Olympic triathlon. Short warm-up first. Pace the bike, deliver the run. Nothing new today.")]},
+ ]},
+];
+
+const chipName={swim:"Swim",bike:"Bike",run:"Run",str:"Strength",brick:"Brick",rest:"Rest"};
+function fmtTime(mins){ if(!mins) return "—"; const h=Math.floor(mins/60),m=mins%60; return h?(m?`${h}h ${m}m`:`${h}h`):`${m}m`; }
+function weekMins(w){ let t=0; w.days.forEach(d=>d.s.forEach(s=>{if(!s.opt)t+=s.m;})); return t; }
+function weekSessions(w){ let a=0; w.days.forEach(d=>d.s.forEach(()=>a++)); return a; }
+
+let mem={};
+function load(key){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):null; }catch(e){ return mem[key]||null; } }
+function save(key,val){ try{ localStorage.setItem(key,JSON.stringify(val)); }catch(e){ mem[key]=val; } }
+function wkKey(n){ return "tri11_wk_"+n; }
+
+function renderOverview(){
+  const tb=document.querySelector("#overview tbody");
+  tb.innerHTML="";
+  plan.forEach(w=>{
+    const tr=document.createElement("tr");
+    tr.className = w.holiday?"row-hol":(w.race?"row-race":((w.deload)?"row-deload":""));
+    const mins=weekMins(w);
+    tr.innerHTML=`<td class="wkn">${w.n==="Hol"?"—":w.n}</td>
+      <td class="fc">${w.dates}</td>
+      <td class="ph ph-${w.cls}"><span class="chip-ph" style="background:currentColor"></span>${w.phase}</td>
+      <td class="fc">${w.focus}</td>
+      <td class="hrs">${mins?fmtTime(mins):"rest"}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+let current=6; // default Week 6 (typical build week)
+function renderWeekBar(){
+  const bar=document.getElementById("weekbar");
+  bar.innerHTML="";
+  plan.forEach((w,i)=>{
+    const b=document.createElement("button");
+    b.className="wkbtn"+(i===current?" active":"");
+    const checked=load(wkKey(w.n))||[];
+    const total=weekSessions(w);
+    if(total>0 && checked.length>=total) b.classList.add("complete");
+    const lbl = w.holiday?"Hol":("W"+w.n);
+    b.innerHTML=`${lbl}<small>${w.holiday?"rest":w.phase.split(" ")[0]}</small>`;
+    b.onclick=()=>{current=i;renderWeek();renderWeekBar();window.scrollTo({top:document.getElementById('weekbar').offsetTop-10,behavior:'smooth'});};
+    bar.appendChild(b);
+  });
+}
+
+function renderWeek(){
+  const w=plan[current];
+  const key=wkKey(w.n);
+  let checked=load(key)||[];
+
+  const head=document.getElementById("wkhead");
+  const mins=weekMins(w), sess=weekSessions(w);
+  head.innerHTML=`
+    <div class="top">
+      <div class="ttl">${w.holiday?"Holiday":("Week "+w.n)} · ${w.phase}${w.typical?'<span class="typical">Typical build week</span>':''}</div>
+      <div class="dt">${w.dates}</div>
+    </div>
+    <div class="fc">${w.focus}</div>
+    <div class="metrics">
+      <div class="metric"><div class="mv">${mins?fmtTime(mins):"rest"}</div><div class="mk">Planned time</div></div>
+      <div class="metric"><div class="mv">${sess}</div><div class="mk">Sessions</div></div>
+      <div class="metric"><div class="mv" id="doneCount">0/${sess}</div><div class="mk">Done</div></div>
+    </div>
+    <div class="pbar"><div id="pfill"></div></div>`;
+
+  const wrap=document.getElementById("days");
+  wrap.innerHTML="";
+  w.days.forEach((day,di)=>{
+    const dEl=document.createElement("div");
+    dEl.className="day";
+    let dmin=0; day.s.forEach(s=>{if(!s.opt)dmin+=s.m;});
+    let inner=`<div class="day-h"><div class="dn">${day.day}</div><div class="dsub">${dmin?fmtTime(dmin):(day.s.some(s=>s.d==='rest')?'rest':'optional')}</div></div>`;
+    day.s.forEach((s,si)=>{
+      const id=`${w.n}-${di}-${si}`;
+      const isC=checked.includes(id);
+      inner+=`<label class="sess${isC?' checked':''}" data-id="${id}">
+        <input type="checkbox" ${isC?'checked':''}>
+        <div class="sbody">
+          <div class="sline">
+            <span class="chip c-${s.d}">${chipName[s.d]}</span>
+            <span class="sname">${s.t}</span>
+            ${s.opt?'<span class="opt-tag">optional</span>':''}
+            <span class="stime">${s.m?fmtTime(s.m):'—'}</span>
+          </div>
+          ${s.note?`<div class="snote">${s.note}</div>`:''}
+        </div>
+      </label>`;
+    });
+    dEl.innerHTML=inner;
+    wrap.appendChild(dEl);
+  });
+
+  wrap.querySelectorAll(".sess").forEach(lab=>{
+    const cb=lab.querySelector("input");
+    cb.addEventListener("change",()=>{
+      const id=lab.dataset.id;
+      let arr=load(key)||[];
+      if(cb.checked){ if(!arr.includes(id))arr.push(id); lab.classList.add("checked"); }
+      else { arr=arr.filter(x=>x!==id); lab.classList.remove("checked"); }
+      save(key,arr);
+      updateProgress();
+      renderWeekBar();
+    });
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const w=plan[current];
+  const checked=load(wkKey(w.n))||[];
+  const sess=weekSessions(w);
+  const done=checked.length;
+  const dc=document.getElementById("doneCount");
+  if(dc) dc.textContent=`${done}/${sess}`;
+  const fill=document.getElementById("pfill");
+  if(fill) fill.style.width=(sess?Math.round(done/sess*100):0)+"%";
+}
+
+document.getElementById("resetWk").addEventListener("click",()=>{
+  const w=plan[current];
+  save(wkKey(w.n),[]);
+  renderWeek(); renderWeekBar();
+});
+
+renderOverview();
+renderWeekBar();
+renderWeek();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});
+}
+</script>
+</body>
+</html>
